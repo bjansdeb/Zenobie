@@ -38,7 +38,7 @@ options =  {
         "value": "100"
     }
     }
-pdf_options = (f'pdf:writer_pdf_Export:{options}')
+pdf_options = (f'pdf:writer_pdf_Export:{json.dumps(options)}')
 libre_office_path = Path(r"C:\Program Files\LibreOffice\program\soffice.exe")
 veraPDF_path = Path(r'C:\Users\BenjaminJanssensdeBi\OneDrive - Archief- en Onderzoekscentrum voor Vrouwengeschiedenis\Desktop\veraPDF\verapdf.bat')
 
@@ -123,7 +123,7 @@ def main():
         ouput_dir = Path(fr"{repository_path}")
         if check_file_conflict(input_file, ouput_dir):
             result = subprocess.run([str(libre_office_path), "--headless", "--convert-to", pdf_options, 
-                                 "--outdir", str(ouput_dir), str(input_file), f"/log+:{ouput_dir}/libre_office_migration_report.txt"], text=True, capture_output=True, check=True)
+                                 "--outdir", str(ouput_dir), str(input_file)], text=True, capture_output=True, check=True)
             if result.returncode == 0 :
                 converted_files[str(f"{input_file.stem}.pdf")] = f"{str(rel_path_file)} was converted into PDF/A-3B - {horodatage()}"
             elif result.returncode != 0 :
@@ -153,7 +153,7 @@ def main():
                     ouput_dir = Path(fr"{root}") #Path(r"C:\Users\bjans\Desktop")
                     if check_file_conflict(input_file, ouput_dir):
                         result = subprocess.run([str(libre_office_path), "--headless", "--convert-to", pdf_options, 
-                                            "--outdir", str(ouput_dir), str(input_file), f"/log+:{ouput_dir}/libre_office_migration_report.txt"], text=True, capture_output=True, check=True)
+                                            "--outdir", str(ouput_dir), str(input_file)], text=True, capture_output=True, check=True)
                         if result.returncode == 0 :
                             pdf_path = ouput_dir / f"{input_file.stem}.pdf"
                             converted_files[str(pdf_path)] = f" {str(rel_path_file)} was converted into PDF/A-3B. His name is now {input_file.stem}.pdf - {horodatage()}"
